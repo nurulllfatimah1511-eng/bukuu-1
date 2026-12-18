@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Book - Jangan Mencuri Karya</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #eadbc8, #c8aa88);
+      color: #493526;
+    }
+
+    .navbar {
+      background: #493526;
+    }
+
+    .navbar-brand {
+      color: #f5e9d8 !important;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .main-title {
+      font-family: 'Playfair Display', serif;
+      color: #543b2c;
+      font-weight: 700;
+    }
+
+    .book-area {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 35px 15px;
+      perspective: 1800px;
+    }
+
+    .book {
+      position: relative;
+      width: 440px;
+      height: 590px;
+      transform-style: preserve-3d;
+      transition: transform 0.5s;
+    }
+
+    .page {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #fffaf2;
+      border-radius: 5px 14px 14px 5px;
+      box-shadow: 0 8px 25px rgba(55, 35, 20, 0.2);
+      padding: 45px 38px 65px;
+      overflow-y: auto;
+      transform-origin: left center;
+      backface-visibility: hidden;
+      transition: transform 0.8s ease;
+      border-left: 7px solid #b58b61;
+    }
+
+    .page.flipped {
+      transform: rotateY(-180deg);
+    }
+
+    .page.cover {
+      background: linear-gradient(145deg, #513a2b, #856347);
+      color: #fff6e9;
+      border-left: 7px solid #d6b58c;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .cover h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .cover .book-icon {
+      font-size: 75px;
+      margin-bottom: 25px;
+      color: #e6c8a5;
+    }
+
+    .page h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      color: #65462f;
+      border-bottom: 2px solid #c6a47c;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .page h3 {
+      font-size: 16px;
+      color: #815d3e;
+      font-weight: 600;
+      margin-top: 18px;
+    }
+
+    .page p, .page li {
+      font-size: 12px;
+      line-height: 1.85;
+      text-align: justify;
+    }
+
+    .page ul, .page ol {
+      padding-left: 20px;
+    }
+
+    .page-number {
+      position: absolute;
+      bottom: 18px;
+      right: 25px;
+      font-size: 11px;
+      color: #94775a;
+    }
+
+    .page-footer {
+      position: absolute;
+      bottom: 18px;
+      left: 25px;
+      font-size: 10px;
+      color: #94775a;
+    }
+
+    .navigation {
+      text-align: center;
+      padding-bottom: 30px;
+    }
+
+    .btn-book {
+      background: #65462f;
+      color: white;
+      border-radius: 30px;
+      padding: 10px 25px;
+      border: none;
+      margin: 5px;
+    }
+
+    .btn-book:hover {
+      background: #8a6749;
+      color: white;
+    }
+
+    .progress {
+      max-width: 400px;
+      margin: 15px auto;
+      height: 7px;
+      background: #e8d7c3;
+    }
+
+    .progress-bar {
+      background: #65462f;
+    }
+
+    footer {
+      background: #493526;
+      color: #f5e9d8;
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 500px) {
+      .book {
+        width: 340px;
+        height: 560px;
+      }
+
+      .page {
+        padding: 35px 25px 60px;
+      }
+
+      .cover h1 {
+        font-size: 30px;
+      }
+
+      .page h2 {
+        font-size: 21px;
+      }
+
+      .page p, .page li {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container justify-content-center">
+    <a class="navbar-brand" href="#">
+      <i class="bi bi-book-half me-2"></i> E-BOOK DIGITAL
+    </a>
+  </div>
+</nav>
+
+<!-- JUDUL -->
+<section class="container text-center mt-4">
+  <h2 class="main-title">Perpustakaan Digital</h2>
+  <p class="text-secondary">Baca, pahami, dan hargai setiap karya.</p>
+</section>
+
+<!-- FLIPBOOK -->
+<div class="book-area">
+  <div class="book" id="book">
+
+    <!-- SAMPUL -->
+    <div class="page cover" data-page="0" style="z-index:6">
+      <i class="bi bi-journal-bookmark-fill book-icon"></i>
+      <p class="text-uppercase" style="letter-spacing:4px;color:#e6c8a5">
+        E-BOOK EDUKASI
+      </p>
+      <h1>JANGAN<br>MENCURI KARYA</h1>
+      <div style="width:70px;height:3px;background:#d6b58c;margin:20px"></div>
+      <p style="text-align:center;font-size:14px">
+        Memahami Plagiarisme dan Pentingnya Kejujuran Intelektual
+      </p>
+      <p class="mt-5" style="font-size:14px;color:#e6c8a5">
+        PENULIS
+      </p>
+      <h5>Nurul Fatimah</h5>
+    </div>
+
+    <!-- HALAMAN 1 -->
+    <div class="page" data-page="1" style="z-index:5">
+      <h2>Kata Pengantar</h2>
+      <p>
+        Puji syukur ke hadirat Tuhan Yang Maha Esa karena e-book
+        yang berjudul "Jangan Mencuri Karya: Memahami Plagiarisme
+        dan Pentingnya Kejujuran Intelektual" dapat disusun dengan baik.
+      </p>
+      <p>
+        E-book ini membahas tentang plagiarisme, yaitu tindakan
+        mengambil atau menggunakan karya orang lain tanpa memberikan
+        pengakuan terhadap pemilik aslinya.
+      </p>
+      <p>
+        Di era digital, permasalahan ini semakin sering ditemukan
+        karena informasi sangat mudah diperoleh melalui internet.
+      </p>
+      <p>
+        Melalui e-book ini, pembaca diharapkan dapat memahami
+        pengertian plagiarisme, jenis-jenisnya, dampaknya, serta
+        cara menghindarinya.
+      </p>
+      <p>
+        Semoga buku ini memberikan manfaat dan menumbuhkan
+        kesadaran untuk selalu berkarya secara jujur.
+      </p>
+      <p class="text-end mt-4"><b>Penulis,</b><br>Nurul Fatimah</p>
+      <span class="page-footer">Jangan Mencuri Karya</span>
+      <span class="page-number">01</span>
+    </div>
+
+    <!-- HALAMAN 2 -->
+    <div class="page" data-page="2" style="z-index:4">
+      <h2>BAB 1 – Mengenal Plagiarisme</h2>
+      <p>
+        Plagiarisme merupakan tindakan mengambil atau menggunakan
+        ide, tulisan, gambar, maupun karya orang lain tanpa
+        mencantumkan sumber atau memberikan pengakuan kepada
+        pemilik aslinya.
+      </p>
+      <p>
+        Di era digital, informasi sangat mudah ditemukan melalui
+        internet. Banyak orang memanfaatkan informasi tersebut
+        untuk menyelesaikan tugas atau membuat karya. Namun,
+        kemudahan ini terkadang membuat seseorang mengambil
+        karya orang lain tanpa memahami pentingnya mencantumkan sumber.
+      </p>
+      <h3>Mengapa Plagiarisme Terjadi?</h3>
+      <ol>
+        <li>Kurangnya pemahaman tentang cara mengutip sumber.</li>
+        <li>Keinginan menyelesaikan tugas dengan cepat.</li>
+        <li>Kurangnya kreativitas dan kepercayaan diri.</li>
+        <li>Tekanan waktu dalam mengerjakan tugas.</li>
+        <li>Kebiasaan menyalin informasi dari internet.</li>
+      </ol>
+      <p>
+        Menghargai karya orang lain merupakan bagian dari sikap
+        jujur dan bertanggung jawab.
+      </p>
+      <span class="page-footer">Jangan Mencuri Karya</span>
+      <span class="page-number">02</span>
+    </div>
+
+    <!-- HALAMAN 3 -->
+    <div class="page" data-page="3" style="z-index:3">
+      <h2>BAB 2 – Jenis dan Dampak Plagiarisme</h2>
+      <h3>A. Jenis-Jenis Plagiarisme</h3>
+      <ol>
+        <li><b>Plagiarisme Langsung:</b> Menyalin tulisan orang lain tanpa mencantumkan sumber.</li>
+        <li><b>Plagiarisme Tidak Langsung:</b> Mengubah beberapa kata dari tulisan orang lain tanpa menyebutkan sumber.</li>
+        <li><b>Self-Plagiarism:</b> Menggunakan kembali karya sendiri tanpa memberikan keterangan yang sesuai.</li>
+        <li><b>Plagiarisme Digital:</b> Mengambil gambar, video, desain, atau konten internet dan mengakuinya sebagai karya sendiri.</li>
+      </ol>
+      <h3>B. Dampak Plagiarisme</h3>
+      <ul>
+        <li>Menurunkan kejujuran dan tanggung jawab.</li>
+        <li>Merusak reputasi dan kepercayaan orang lain.</li>
+        <li>Menghambat kreativitas dan kemampuan berpikir.</li>
+        <li>Menimbulkan sanksi akademik sesuai peraturan.</li>
+        <li>Merugikan pencipta karya.</li>
+      </ul>
+      <p>
+        Plagiarisme dapat menghambat perkembangan kemampuan
+        seseorang karena terlalu bergantung pada hasil karya orang lain.
+      </p>
+      <span class="page-footer">Jangan Mencuri Karya</span>
+      <span class="page-number">03</span>
+    </div>
+
+    <!-- HALAMAN 4 -->
+    <div class="page" data-page="4" style="z-index:2">
+      <h2>BAB 3 – Cara Menghindari Plagiarisme</h2>
+      <p>
+        Plagiarisme dapat dihindari dengan membiasakan diri
+        menggunakan informasi secara benar. Berikut beberapa
+        cara yang dapat dilakukan:
+      </p>
+      <ol>
+        <li><b>Menggunakan Ide Sendiri:</b> Mengembangkan pemikiran pribadi sebelum mengambil referensi.</li>
+        <li><b>Mencantumkan Sumber:</b> Menuliskan identitas penulis, judul, dan tahun sesuai aturan sitasi.</li>
+        <li><b>Melakukan Parafrase:</b> Menyampaikan kembali informasi menggunakan kalimat sendiri tanpa mengubah makna.</li>
+        <li><b>Menggunakan Tanda Kutip:</b> Memberikan tanda kutip pada kalimat yang diambil secara langsung.</li>
+        <li><b>Membuat Daftar Pustaka:</b> Mencantumkan referensi yang digunakan.</li>
+        <li><b>Memeriksa Kemiripan:</b> Menggunakan alat pemeriksa kemiripan sebagai bantuan.</li>
+      </ol>
+      <h3>Penggunaan AI Secara Bijak</h3>
+      <p>
+        Artificial Intelligence (AI) dapat membantu mencari ide,
+        memahami materi, dan menyusun tulisan. Namun, hasil AI
+        harus diperiksa dan digunakan sesuai aturan yang berlaku.
+      </p>
+      <span class="page-footer">Jangan Mencuri Karya</span>
+      <span class="page-number">04</span>
+    </div>
+
+    <!-- HALAMAN 5 -->
+    <div class="page" data-page="5" style="z-index:1">
+      <h2>BAB 4 – Membangun Budaya Anti-Plagiarisme</h2>
+      <p>
+        Membangun budaya anti-plagiarisme merupakan tanggung jawab
+        setiap individu. Kejujuran dalam menghasilkan karya harus
+        diterapkan sejak dini, terutama dalam lingkungan pendidikan.
+      </p>
+      <p>
+        Pelajar dan mahasiswa perlu membiasakan diri membaca,
+        memahami materi, mengembangkan ide, serta menuliskan
+        hasil pemikirannya sendiri.
+      </p>
+      <p>
+        Pendidik dan lembaga pendidikan juga memiliki peran penting
+        dalam memberikan pemahaman tentang etika akademik dan
+        pentingnya menghargai hak cipta.
+      </p>
+      <h3>Kesimpulan</h3>
+      <p>
+        Plagiarisme merupakan tindakan yang tidak mencerminkan
+        kejujuran dan tanggung jawab dalam berkarya. Setiap orang
+        perlu memahami cara menggunakan informasi dengan benar.
+      </p>
+      <p>
+        Menghasilkan karya sendiri mungkin membutuhkan waktu dan
+        usaha lebih banyak, tetapi hasilnya memiliki nilai yang
+        lebih baik karena berasal dari pemikiran dan kreativitas pribadi.
+      </p>
+      <h3 class="text-center mt-4">Pesan Penulis</h3>
+      <p class="text-center fst-italic">
+        "Jadilah seseorang yang menciptakan karya, bukan sekadar
+        mengambil karya orang lain. Hargai setiap ide, karena
+        setiap karya memiliki pemilik dan proses di balik pembuatannya."
+      </p>
+      <span class="page-footer">Nurul Fatimah</span>
+      <span class="page-number">05</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- NAVIGASI -->
+<div class="navigation">
+  <button class="btn btn-book" id="prevBtn" onclick="prevPage()">
+    <i class="bi bi-chevron-left"></i> Sebelumnya
+  </button>
+
+  <button class="btn btn-book" id="nextBtn" onclick="nextPage()">
+    Selanjutnya <i class="bi bi-chevron-right"></i>
+  </button>
+
+  <p class="mt-3 mb-1">
+    Halaman <span id="currentPage">Sampul</span> dari 5
+  </p>
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar" style="width:0%"></div>
+  </div>
+
+  <button class="btn btn-outline-dark btn-sm rounded-pill mt-2"
+          onclick="resetBook()">
+    <i class="bi bi-arrow-counterclockwise"></i> Ulangi Buku
+  </button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <i class="bi bi-book-half"></i>
+  <p class="mb-1 mt-2">E-Book Edukasi: Jangan Mencuri Karya</p>
+  <strong>© 2026 Nurul Fatimah</strong>
+  <p class="mb-0 mt-1">Berkarya dengan Ide Sendiri, Menghargai Karya Orang Lain.</p>
+</footer>
+
+<script>
+  const pages = document.querySelectorAll('.page');
+  const totalPages = pages.length - 1;
+  let current = 0;
+
+  function updateBook() {
+    pages.forEach((page, index) => {
+      if (index <= current) {
+        page.classList.add('flipped');
+        page.style.zIndex = index;
+      } else {
+        page.classList.remove('flipped');
+        page.style.zIndex = totalPages + 1 - index;
+      }
+    });
+
+    document.getElementById('currentPage').textContent =
+      current === 0 ? 'Sampul' : current;
+
+    document.getElementById('progressBar').style.width =
+      (current / totalPages * 100) + '%';
+
+    document.getElementById('prevBtn').disabled = current === 0;
+    document.getElementById('nextBtn').disabled =
+      current === totalPages;
+  }
+
+  function nextPage() {
+    if (current < totalPages) {
+      current++;
+      updateBook();
+    }
+  }
+
+  function prevPage() {
+    if (current > 0) {
+      current--;
+      updateBook();
+    }
+  }
+
+  function resetBook() {
+    current = 0;
+    updateBook();
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight') nextPage();
+    if (e.key === 'ArrowLeft') prevPage();
+  });
+
+  updateBook();
+</script>
+
+</body>
+</html>
